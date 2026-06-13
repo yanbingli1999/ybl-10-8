@@ -30,6 +30,7 @@ export default {
       },
       animation: {
         "pulse-danger": "pulse-danger 1.5s ease-in-out infinite",
+        "pulse-subtle": "pulse-subtle 2s ease-in-out infinite",
         "slide-in": "slide-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)",
         "slide-in-right": "slide-in-right 0.35s cubic-bezier(0.34, 1.56, 0.64, 1)",
         "heal-glow": "heal-glow 0.8s ease-out",
@@ -41,6 +42,10 @@ export default {
         "pulse-danger": {
           "0%, 100%": { boxShadow: "0 0 0 0 rgba(231, 111, 81, 0.4)" },
           "50%": { boxShadow: "0 0 0 8px rgba(231, 111, 81, 0)" },
+        },
+        "pulse-subtle": {
+          "0%, 100%": { opacity: "1" },
+          "50%": { opacity: "0.7" },
         },
         "slide-in": {
           "0%": { transform: "translateX(30px)", opacity: "0" },

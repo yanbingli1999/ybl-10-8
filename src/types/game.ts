@@ -16,6 +16,17 @@ export type Severity = "mild" | "moderate" | "severe" | "critical";
 
 export type WeatherType = "sunny" | "cloudy" | "rainy" | "stormy" | "misty";
 
+export type EmotionLevel = "calm" | "restless" | "anxious" | "irritated" | "furious";
+
+export type StabilizationType = "patrol" | "calming_bell" | "isolation";
+
+export interface BeastEmotion {
+  level: EmotionLevel;
+  value: number;
+  painAmplified: boolean;
+  lastAffectedBy: string | null;
+}
+
 export type StaffStatus = "idle" | "working" | "resting";
 
 export type BedStatus = "empty" | "occupied" | "cleaning";
@@ -65,6 +76,9 @@ export interface Beast {
   satisfaction: number;
   ownerName: string;
   arrivedAt: number;
+  emotion: BeastEmotion;
+  isolated: boolean;
+  isolationTimeRemaining: number;
 }
 
 export interface Staff {
@@ -151,4 +165,28 @@ export interface Notification {
   type: "info" | "success" | "warning" | "error";
   message: string;
   timestamp: number;
+}
+
+export interface QueueMood {
+  overallLevel: EmotionLevel;
+  overallValue: number;
+  unrestIndex: number;
+  elementGroups: Record<string, number>;
+}
+
+export interface StabilizationMeasure {
+  type: StabilizationType;
+  active: boolean;
+  duration: number;
+  remaining: number;
+  cooldown: number;
+  cooldownRemaining: number;
+  targetBeastId?: string;
+}
+
+export interface StabilizationState {
+  patrol: StabilizationMeasure;
+  calmingBell: StabilizationMeasure;
+  isolationSlots: string[];
+  maxIsolationSlots: number;
 }

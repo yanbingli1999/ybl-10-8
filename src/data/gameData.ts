@@ -55,6 +55,73 @@ export const SEVERITY_BORDER = {
   critical: "border-clinic-crisis",
 };
 
+export const EMOTION_LEVELS = {
+  calm: { name: "平静", emoji: "😌", value: 0, color: "text-clinic-jade", bg: "bg-clinic-jade/10" },
+  restless: { name: "不安", emoji: "😟", value: 25, color: "text-blue-500", bg: "bg-blue-500/10" },
+  anxious: { name: "焦虑", emoji: "😰", value: 50, color: "text-clinic-amber", bg: "bg-clinic-amber/15" },
+  irritated: { name: "暴躁", emoji: "😠", value: 75, color: "text-clinic-warm", bg: "bg-clinic-warm/15" },
+  furious: { name: "狂怒", emoji: "🤬", value: 100, color: "text-clinic-crisis", bg: "bg-clinic-crisis/20" },
+};
+
+export const EMOTION_LEVEL_ORDER: string[] = ["calm", "restless", "anxious", "irritated", "furious"];
+
+export const WEATHER_EMOTION_MODIFIERS: Record<string, number> = {
+  sunny: -5,
+  cloudy: 0,
+  rainy: 8,
+  stormy: 20,
+  misty: 12,
+};
+
+export const DISEASE_PAIN_FACTORS: Record<string, number> = {
+  fever: 10,
+  cold: 5,
+  poisoning: 18,
+  fatigue: 3,
+  fracture: 25,
+  mana_disorder: 15,
+  curse: 20,
+  parasite: 12,
+  dehydration: 8,
+  allergy: 10,
+};
+
+export const ELEMENT_RESONANCE_BOOST = 15;
+
+export const STABILIZATION_DATA = {
+  patrol: {
+    name: "巡查安抚",
+    emoji: "🚶",
+    description: "护理员在候诊区巡查，缓慢平复所有灵兽情绪",
+    cost: 0,
+    duration: 4,
+    cooldown: 6,
+    effectPerTick: -8,
+    requiresStaff: true,
+  },
+  calming_bell: {
+    name: "安抚铃",
+    emoji: "🔔",
+    description: "摇响安神铃，瞬间降低全体躁动值",
+    cost: 15,
+    duration: 0,
+    cooldown: 8,
+    instantEffect: -25,
+    requiresStaff: false,
+  },
+  isolation: {
+    name: "临时隔离",
+    emoji: "🚪",
+    description: "将躁动的灵兽单独隔离，防止情绪扩散",
+    cost: 5,
+    duration: 6,
+    cooldown: 4,
+    maxSlots: 2,
+    isolationEffect: -10,
+    requiresStaff: false,
+  },
+};
+
 export const ELEMENT_NAMES: Record<string, string> = {
   fire: "火",
   water: "水",
